@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>L0 - Creating and Removing Elements</title>
+  </head>
+  <body>
+    <!-- Button to add a new paragraph inside the div -->
+    <button id="add-btn">Add Paragraph</button>
+
+    <!-- Button to remove the last paragraph from the div -->
+    <button id="remove-btn">Remove Last Paragraph</button>
+
+    <!-- This div will contain all the dynamically added paragraphs -->
+    <div id="para-container"></div>
+
+    <script>
+      // Get references to both buttons using their ids
+      var addBtn = document.getElementById("add-btn");
+      var removeBtn = document.getElementById("remove-btn");
+
+      // Get reference to the div where paragraphs will be added/removed
+      var container = document.getElementById("para-container");
+
+      // Add click event listener on "Add Paragraph" button
+      addBtn.addEventListener("click", function () {
+        // 1. Create a new <p> element using createElement
+        var newPara = document.createElement("p");
+
+        // 2. Set the text content of the new paragraph
+        newPara.textContent = "This is a new paragraph.";
+
+        // 3. Append the new paragraph as the last child of the container div
+        //    Here we are using appendChild as required in the problem statement
+        container.appendChild(newPara);
+      });
+
+      // Add click event listener on "Remove Last Paragraph" button
+      removeBtn.addEventListener("click", function () {
+        // Get the last child element inside the container div
+        var lastChild = container.lastElementChild;
+
+        // Only try to remove if a paragraph actually exists
+        if (lastChild) {
+          // Use removeChild to remove the last paragraph from the container div
+          container.removeChild(lastChild);
+        }
+        // If there is no child, nothing happens (no error is thrown)
+      });
+    </script>
+  </body>
+</html>
